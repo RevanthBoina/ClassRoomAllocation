@@ -1,0 +1,5 @@
+{
+  "name": "classroom-allocation-solver",
+  "model_version": "1",
+  "endpoints": ["/health", "/version", "/solve", "/repair", "/score"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "classroom-allocation",
+  "private": true,
+  "description": "Multi-university classroom allocation and timetable optimisation",
+  "scripts": {
+    "dev": "npm run dev --prefix apps/web",
+    "build": "npm run build --prefix apps/web",
+    "solver": ".venv/bin/uvicorn --app-dir apps/solver main:app --host 0.0.0.0 --port 8000",
+    "db:push": "npm run db:push --prefix apps/web",
+    "db:generate": "npm run db:generate --prefix apps/web"
+  }
+}
