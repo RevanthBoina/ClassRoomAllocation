@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Segoe UI Mono", ui-monospace, monospace;
+  --color-paper: #e4e6ea;
+  --color-surface: #ffffff;
+  --color-ink: #1a2332;
+  --color-muted: #5c6572;
+  --color-line: #c3c8d0;
+  --color-navy: #1c3a5a;
+  --color-navy-dark: #14283f;
+  --color-wash: #eef0f3;
+  --color-ok: #215c38;
+  --color-warn: #7a5410;
+  --color-bad: #7c2d2d;
+  --color-ok-wash: #e4eee7;
+  --color-warn-wash: #f3ead8;
+  --color-bad-wash: #f3e4e4;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #d5dde6;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 1px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="time"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  border-radius: 2px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+input:disabled,
+select:disabled {
+  background: var(--color-wash);
+  color: var(--color-muted);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  font-weight: 500;
+  text-align: left;
+  background: var(--color-wash);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 7px 8px;
+  vertical-align: top;
+}
+
+.tt-grid th,
+.tt-grid td {
+  border: 1px solid var(--color-line);
+  padding: 4px 6px;
+  font-size: 12px;
+}
