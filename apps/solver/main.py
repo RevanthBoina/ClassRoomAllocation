@@ -7,6 +7,7 @@ infeasible or the solver is uncertain.
 
 from __future__ import annotations
 
+import hmac
 import os
 import time
 from collections import defaultdict
@@ -17,7 +18,7 @@ from ortools.sat.python import cp_model
 from pydantic import BaseModel, Field
 
 MODEL_VERSION = "1"
-SOLVER_KEY = os.environ.get("SOLVER_KEY", "dev-solver-key")
+SOLVER_KEY = os.environ.get("SOLVER_KEY") or None
 
 app = FastAPI(title="ClassRoomAllocation solver", version=MODEL_VERSION)
 
@@ -100,7 +101,9 @@ class SolveRequest(BaseModel):
 
 
 def _check_key(x_solver_key: str | None) -> None:
-    if not x_solver_key or x_solver_key != SOLVER_KEY:
+    if not SOLVER_KEY:
+        raise HTTPException(status_code=503, detail="Solver key is not configured")
+    if not x_solver_key or not hmac.compare_digest(x_solver_key, SOLVER_KEY):
         raise HTTPException(status_code=401, detail="Invalid solver key")
 
 
