@@ -52,7 +52,7 @@ export default async function GeneratePage({
       {error ? <Banner tone="bad" title="Scheduling engine" children={error} /> : null}
       {!engineUp ? (
         <Banner tone="warn" title="Scheduling engine is not reachable">
-          The application is up. Start the Python solver on port 8000. No timetable will be invented while it is down.
+          The application is up, but the scheduling engine did not answer. No timetable will be invented while it is down.
         </Banner>
       ) : (
         <Banner tone="ok" title="Scheduling engine is reachable" />

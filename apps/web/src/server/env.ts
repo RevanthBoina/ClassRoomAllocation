@@ -1,13 +1,17 @@
-function optional(name: string, fallback = "") {
-  return process.env[name] ?? fallback;
+function read(name: string, fallback = "") {
+  const value = process.env[name];
+  return value ? value : fallback;
 }
 
-export const env = {
-  databaseUrl: optional("DATABASE_URL", "file:./data/classroom.db"),
-  solverUrl: optional("SOLVER_URL"),
-  solverKey: optional("SOLVER_KEY"),
-};
+// Service bindings inject their URLs into functions at runtime, so read them per call instead of caching at import time.
+export function solverConfig() {
+  return {
+    url: read("SOLVER_URL"),
+    key: read("SOLVER_KEY"),
+  };
+}
 
 export function solverConfigured() {
-  return Boolean(env.solverUrl && env.solverKey);
+  const { url, key } = solverConfig();
+  return Boolean(url && key);
 }

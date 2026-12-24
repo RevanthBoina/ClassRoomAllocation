@@ -1,4 +1,4 @@
-import { env, solverConfigured } from "./env";
+import { solverConfig, solverConfigured } from "./env";
 
 export type SolverAssignment = {
   session_id: string;
@@ -33,17 +33,18 @@ export class SolverUnavailableError extends Error {
 async function call(path: string, body?: unknown): Promise<unknown> {
   if (!solverConfigured()) {
     throw new SolverUnavailableError(
-      "The scheduling engine is not configured. Set SOLVER_URL and SOLVER_KEY on the server. Your data was not changed.",
+      "The scheduling engine is not configured. The solver service binding (SOLVER_URL) and SOLVER_KEY must be set on the server. Your data was not changed.",
     );
   }
-  const url = `${env.solverUrl.replace(/\/$/, "")}${path}`;
+  const { url: baseUrl, key } = solverConfig();
+  const url = new URL(path.replace(/^\//, ""), baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`);
   let res: Response;
   try {
     res = await fetch(url, {
       method: body ? "POST" : "GET",
       headers: {
         "content-type": "application/json",
-        "x-solver-key": env.solverKey,
+        "x-solver-key": key,
       },
       body: body ? JSON.stringify(body) : undefined,
       cache: "no-store",
@@ -57,6 +58,11 @@ async function call(path: string, body?: unknown): Promise<unknown> {
     const text = await res.text();
     if (res.status === 401) {
       throw new SolverUnavailableError("The scheduling engine rejected the server key.");
+    }
+    if (res.status === 503) {
+      throw new SolverUnavailableError(
+        "The scheduling engine is not configured on the server. Set SOLVER_KEY on both services. Your data was not changed.",
+      );
     }
     throw new SolverUnavailableError(`Scheduling engine returned ${res.status}: ${text.slice(0, 240)}`);
   }
